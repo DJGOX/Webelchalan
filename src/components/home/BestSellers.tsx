@@ -37,6 +37,7 @@ export default function BestSellers() {
                         key={item.name}
                         {...item}
                         delay={index * 0.1}
+                        showPrice={false}
                     />
                 ))}
             </div>

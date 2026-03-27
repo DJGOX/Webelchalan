@@ -10,6 +10,7 @@ interface ProductCardProps {
     description?: string;
     image: string;
     delay?: number;
+    showPrice?: boolean;
 }
 
 export function ProductCard({
@@ -18,6 +19,7 @@ export function ProductCard({
     description,
     image,
     delay = 0,
+    showPrice = true,
 }: ProductCardProps) {
     return (
         <motion.div
@@ -43,9 +45,11 @@ export function ProductCard({
                     <h3 className="text-xl font-bold uppercase tracking-tight text-[#1A1A1A] group-hover:text-[#C4120D] transition-colors">
                         {name}
                     </h3>
-                    <span className="shrink-0 rounded-md bg-[#C4120D] px-3 py-1 text-lg font-bold text-white shadow-md">
-                        {formatPrice(price)}
-                    </span>
+                    {showPrice && (
+                        <span className="shrink-0 rounded-md bg-[#C4120D] px-3 py-1 text-lg font-bold text-white shadow-md">
+                            {formatPrice(price)}
+                        </span>
+                    )}
                 </div>
 
                 {description && (

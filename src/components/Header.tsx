@@ -125,12 +125,15 @@ export default function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="fixed inset-0 z-[9999] flex flex-col bg-[#0d0d0d] px-4 pt-20 pb-8 md:hidden"
-              style={{ isolation: "isolate" }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-0 z-[9999] flex flex-col md:hidden"
+              style={{
+                isolation: "isolate",
+                background: "linear-gradient(180deg, #0a0a0a 0%, #111 40%, #0d0d0d 100%)",
+              }}
             >
-              <div className="absolute left-4 top-6">
-                <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
+              <div className="flex items-center justify-between px-4 pt-5 pb-4">
+                <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="shrink-0">
                   <Image
                     src="/images/logo.png"
                     alt={site.name}
@@ -139,60 +142,73 @@ export default function Header() {
                     className="h-9 w-auto object-contain"
                   />
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/5 text-white/90 ring-1 ring-white/10 transition hover:bg-white/10 hover:text-white hover:ring-white/20 active:scale-95"
+                  aria-label="Cerrar menú"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="absolute right-4 top-6 flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition hover:bg-white/10"
-                aria-label="Cerrar menú"
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
-              </button>
-              <nav className="flex flex-1 flex-col items-center justify-center gap-6 text-center pb-2">
-                {nav.map((i) => {
+
+              <nav className="flex flex-1 flex-col items-center justify-center gap-1 px-4 py-6">
+                {nav.map((i, idx) => {
                   const isActive = pathname === i.href;
                   const isHome = i.href === "/";
                   return (
-                    <Link
+                    <motion.div
                       key={i.href}
-                      href={i.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(
-                        "text-3xl font-black uppercase tracking-tight transition-colors",
-                        (!isHome || isActive) && "!text-[#C4120D]",
-                        isHome && !isActive && "text-white hover:!text-[#C4120D]"
-                      )}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: 0.03 * idx, ease: [0.22, 1, 0.36, 1] }}
+                      className="w-full max-w-[280px]"
                     >
-                      {i.label}
-                    </Link>
+                      <Link
+                        href={i.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={cn(
+                          "block rounded-2xl px-5 py-3.5 text-center text-lg font-bold uppercase tracking-wide transition-all duration-200 active:scale-[0.98]",
+                          (!isHome || isActive)
+                            ? "bg-[#C4120D]/15 text-[#C4120D] ring-1 ring-[#C4120D]/30"
+                            : "text-white/90 ring-1 ring-transparent hover:bg-white/5 hover:text-white hover:ring-white/10"
+                        )}
+                      >
+                        {i.label}
+                      </Link>
+                    </motion.div>
                   );
                 })}
               </nav>
 
-              <div className="mt-auto flex flex-col gap-4 px-8 pb-8 pt-10">
-                <p className="text-center text-sm font-semibold uppercase tracking-wider text-white">
-                  Síguenos
-                </p>
-                <SocialIcons
-                  variant="social"
-                  className="justify-center [&>a]:!bg-white/15 [&>a]:!text-white [&>a:hover]:!bg-white/25"
-                />
-                <a
-                  href={site.orderOnlineUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex w-full items-center justify-center rounded-lg bg-[#C4120D] py-4 text-base font-bold uppercase tracking-wider text-white shadow-lg transition-transform active:scale-95 hover:bg-white hover:!text-[#C4120D] hover:border hover:border-[#C4120D]"
-                >
-                  Order Online
-                </a>
-                <a
-                  href={`tel:${site.phones[0]}`}
-                  className="flex w-full items-center justify-center rounded-lg border border-white/40 bg-white/10 py-4 text-base font-bold uppercase tracking-wider !text-white backdrop-blur-sm transition-transform active:scale-95 active:bg-white/15 hover:bg-white/15"
-                >
-                  Call {site.phones[0]}
-                </a>
+              <div className="mt-auto space-y-4 px-4 pb-8 pt-6">
+                <div className="rounded-2xl bg-white/[0.04] px-5 py-4 ring-1 ring-white/10">
+                  <p className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
+                    Síguenos
+                  </p>
+                  <SocialIcons
+                    variant="social"
+                    className="justify-center gap-3 [&>a]:!h-11 [&>a]:!min-w-11 [&>a]:!rounded-xl [&>a]:!bg-white/10 [&>a]:!text-white [&>a:hover]:!bg-[#C4120D]/20 [&>a:hover]:!ring-1 [&>a:hover]:!ring-[#C4120D]/40"
+                  />
+                </div>
+                <div className="flex flex-col gap-3">
+                  <a
+                    href={site.orderOnlineUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex w-full items-center justify-center rounded-2xl bg-[#C4120D] py-4 text-base font-bold uppercase tracking-wider text-white shadow-[0_4px_20px_rgba(196,18,13,0.35)] transition-all active:scale-[0.98] hover:bg-[#d9140f] hover:shadow-[0_6px_24px_rgba(196,18,13,0.4)]"
+                  >
+                    Order Online
+                  </a>
+                  <a
+                    href={`tel:${site.phones[0]}`}
+                    className="flex w-full items-center justify-center rounded-2xl border border-white/20 bg-white/5 py-4 text-base font-bold uppercase tracking-wider !text-white backdrop-blur-sm ring-1 ring-white/10 transition-all active:scale-[0.98] hover:bg-white/10 hover:border-white/30"
+                  >
+                    Call {site.phones[0]}
+                  </a>
+                </div>
               </div>
             </motion.div>
           )}
