@@ -13,10 +13,13 @@ import 'filter_bar.dart';
 import 'theme.dart';
 
 class MenuScreen extends ConsumerStatefulWidget {
-  const MenuScreen({this.section, super.key});
+  const MenuScreen({this.section, this.visit, super.key});
 
   /// Where to open the menu, when coming from a card of the home screen.
   final String? section;
+
+  /// Changes with every tap on a card, so that the same card works again.
+  final Object? visit;
 
   @override
   ConsumerState<MenuScreen> createState() => _MenuScreenState();
@@ -42,7 +45,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
   @override
   void didUpdateWidget(MenuScreen old) {
     super.didUpdateWidget(old);
-    if (old.section != widget.section) _openAsked();
+    if (old.section != widget.section || old.visit != widget.visit) _openAsked();
   }
 
   @override

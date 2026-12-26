@@ -27,7 +27,10 @@ final _routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, tabs) => _Shell(tabs),
         branches: [
           tab('/', (_) => const HomeScreen()),
-          tab('/menu', (s) => MenuScreen(section: s.uri.queryParameters['section'])),
+          tab(
+            '/menu',
+            (s) => MenuScreen(section: s.uri.queryParameters['section'], visit: s.extra),
+          ),
           tab('/orders', (_) => const OrdersScreen()),
           tab('/visit', (_) => const VisitScreen()),
         ],

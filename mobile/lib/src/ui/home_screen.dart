@@ -52,7 +52,10 @@ class HomeScreen extends ConsumerWidget {
                         _SectionCard(
                           name: s.name.of(language),
                           photo: s.photo!,
-                          onTap: () => context.go('/menu?section=${s.id}'),
+                          onTap: () => context.go(
+                            '/menu?section=${s.id}',
+                            extra: DateTime.now().microsecondsSinceEpoch,
+                          ),
                         ),
                     ],
                   ),

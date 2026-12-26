@@ -179,6 +179,25 @@ void main() {
     await tester.tap(find.text('Seafood'));
     await tester.pumpAndSettle();
     expect(find.text('Ceviche').hitTestable(), findsOneWidget);
+
+    // The same card again, after hiding its dishes with a search.
+    await tester.enterText(find.byType(TextField), 'milanese');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Seafood'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ceviche').hitTestable(), findsOneWidget);
+
+    // The tab itself leaves the search as it was.
+    await tester.enterText(find.byType(TextField), 'milanese');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Menu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chicken Milanese'), findsOneWidget);
+    expect(find.text('Ceviche'), findsNothing);
   });
 
   testWidgets('tabs move to the side on wide screens', (tester) async {
