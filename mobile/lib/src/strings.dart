@@ -17,7 +17,6 @@ class Strings {
   String get menu => _t('Menu', 'Menú');
   String get orders => _t('Orders', 'Pedidos');
   String get visit => _t('Visit us', 'Visítanos');
-  String get switchLanguage => _t('Switch to Spanish', 'Cambiar a inglés');
   String get back => _t('Back', 'Volver');
 
   // Home
@@ -125,6 +124,9 @@ class Strings {
     'Esta app todavía no envía pedidos. Para pedir hoy, usa SkyTab o llama.',
   );
   String get follow => _t('Follow us', 'Síguenos');
+  // Settings
+  String get settings => _t('Settings', 'Ajustes');
+  String get languageLabel => _t('Language', 'Idioma');
   String get licenses => _t('Licenses', 'Licencias');
   String get about => _t(
     'No reservations needed. For delivery, call to confirm your area.',

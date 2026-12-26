@@ -291,9 +291,14 @@ void main() {
     expect(container.read(cartProvider).single.dishId, 'fajitas');
   });
 
-  testWidgets('the flag changes the whole app', (tester) async {
+  testWidgets('the settings change the language of the whole app', (tester) async {
     await open(tester);
-    await tester.tap(find.byTooltip('Switch to Spanish'));
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Español'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ajustes'), findsOneWidget);
+    await tester.tap(find.byTooltip('Volver'));
     await tester.pumpAndSettle();
     expect(find.text('Haz tu pedido'), findsOneWidget);
     expect(find.text('Carnes'), findsOneWidget);

@@ -81,13 +81,6 @@ class VisitScreen extends ConsumerWidget {
                         TextButton(onPressed: () => open(value), child: Text(key)),
                     ],
                   ),
-                  const SizedBox(height: 20),
-                  TextButton(
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    onPressed: () =>
-                        showLicensePage(context: context, applicationName: Restaurant.name),
-                    child: Text(strings.licenses),
-                  ),
                 ],
               ),
             ),

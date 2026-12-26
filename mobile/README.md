@@ -1,6 +1,6 @@
 # Pollos A La Brasa El Chalán, mobile app
 
-iPhone and Android app of Pollos A La Brasa El Chalán, 405 Chelsea St, East Boston. One Flutter codebase, in English and Spanish. It started from the app of Restaurant El Chalán (`djgox/el-chalan-restaurante`), which is a separate business with its own menu and brand.
+iPhone and Android app of Pollos A La Brasa El Chalán, 405 Chelsea St, East Boston. One Flutter codebase, in English and Spanish: it starts in the language of the phone and is changed in Settings. It started from the app of Restaurant El Chalán (`djgox/el-chalan-restaurante`), which is a separate business with its own menu and brand.
 
 ## State
 

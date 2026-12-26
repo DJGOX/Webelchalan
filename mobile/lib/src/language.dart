@@ -4,14 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'preferences.dart';
 
 enum AppLanguage {
-  en(Locale('en', 'US')),
-  es(Locale('es', 'PE'));
+  en(Locale('en', 'US'), 'English'),
+  es(Locale('es', 'PE'), 'Español');
 
-  const AppLanguage(this.locale);
+  const AppLanguage(this.locale, this.label);
 
   final Locale locale;
 
-  AppLanguage get other => this == en ? es : en;
+  /// Its own name, so that anyone can find it.
+  final String label;
 }
 
 /// A text in both languages.
@@ -28,7 +29,7 @@ class Txt {
   String of(AppLanguage language) => language == AppLanguage.en ? en : es;
 }
 
-/// The language of the phone, until the person taps the flag.
+/// The language of the phone, until the person picks one in the settings.
 class LanguageController extends Notifier<AppLanguage> {
   static const _key = 'language';
 
@@ -39,8 +40,8 @@ class LanguageController extends Notifier<AppLanguage> {
     return AppLanguage.values.asNameMap()[saved ?? phone] ?? AppLanguage.en;
   }
 
-  void toggle() {
-    state = state.other;
+  void choose(AppLanguage language) {
+    state = language;
     ref.read(preferencesProvider).setString(_key, state.name).ignore();
   }
 }

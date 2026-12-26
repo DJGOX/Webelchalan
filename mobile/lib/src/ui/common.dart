@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../language.dart';
 import '../money.dart';
 import '../order/cart.dart';
 import '../strings.dart';
@@ -33,13 +32,13 @@ class Contained extends StatelessWidget {
   );
 }
 
-PreferredSizeWidget brandBar({bool back = false}) => AppBar(
+PreferredSizeWidget brandBar({bool back = false, bool settings = true}) => AppBar(
   automaticallyImplyLeading: false,
   leading: back ? const _BackButton() : null,
   titleSpacing: back ? 0 : 12,
   toolbarHeight: 72,
   title: const HomeLogo(),
-  actions: const [LanguageButton(), SizedBox(width: 8)],
+  actions: [if (settings) const _SettingsButton(), const SizedBox(width: 8)],
 );
 
 class _BackButton extends ConsumerWidget {
@@ -53,14 +52,14 @@ class _BackButton extends ConsumerWidget {
   );
 }
 
-class LanguageButton extends ConsumerWidget {
-  const LanguageButton({super.key});
+class _SettingsButton extends ConsumerWidget {
+  const _SettingsButton();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => IconButton(
-    tooltip: ref.watch(stringsProvider).switchLanguage,
-    icon: LanguageFlag(ref.watch(languageProvider)),
-    onPressed: ref.read(languageProvider.notifier).toggle,
+    tooltip: ref.watch(stringsProvider).settings,
+    icon: const Icon(Icons.settings_outlined),
+    onPressed: () => context.push('/settings'),
   );
 }
 

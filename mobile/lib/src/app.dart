@@ -10,6 +10,7 @@ import 'ui/home_screen.dart';
 import 'ui/menu_screen.dart';
 import 'ui/order_screen.dart';
 import 'ui/orders_screen.dart';
+import 'ui/settings_screen.dart';
 import 'ui/theme.dart';
 import 'ui/visit_screen.dart';
 
@@ -30,6 +31,11 @@ final _routerProvider = Provider<GoRouter>((ref) {
           tab('/orders', (_) => const OrdersScreen()),
           tab('/visit', (_) => const VisitScreen()),
         ],
+      ),
+      GoRoute(
+        path: '/settings',
+        parentNavigatorKey: root,
+        builder: (_, _) => const SettingsScreen(),
       ),
       GoRoute(path: '/order', parentNavigatorKey: root, builder: (_, _) => const OrderScreen()),
       GoRoute(
